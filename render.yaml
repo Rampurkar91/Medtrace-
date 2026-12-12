@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: medtrace-api
+    runtime: node
+    plan: starter
+    region: singapore
+    healthCheckPath: /api/health
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/medtrace.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SESSION_TTL_HOURS
+        value: 12
+      - key: CORS_ORIGIN
+        sync: false
+      - key: ENABLE_DEMO_LOGIN
+        value: false
+      - key: EXPOSE_RESET_TOKENS
+        value: false
+      - key: OCR_ENGINE
+        value: tesseract
+      - key: OCR_LANG
+        value: eng
+      - key: OCR_LANG_PATH
+        value: ./node_modules/@tesseract.js-data/eng/4.0.0_best_int
+      - key: AI_PROVIDER
+        value: local-deterministic
+      - key: VITE_API_URL
+        value: /api
+      - key: SMS_PROVIDER
+        value: none
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+    disk:
+      name: medtrace-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,29 @@
+{
+  "name": "medtrace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MedTrace — Medication Intelligence & Polypharmacy Conflict Detection Platform (VIT Pune academic prototype)",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,yellow \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
+    "test": "npm run test:api && npm run build",
+    "test:api": "npm run test -w server",
+    "seed": "npm run seed -w server",
+    "import:ddinter": "npm run import:ddinter -w server",
+    "import:medicines": "npm run import:medicines -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
