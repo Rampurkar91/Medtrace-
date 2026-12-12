@@ -1,0 +1,21 @@
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+.env
+.env.local
+.env.*.local
+!.env.example
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+server/data/uploads/
+server/data/tessdata/
+client/.vite/
+.playwright-cli/
+
+# Local OCR language data and test scratch files
+*.traineddata
+server/data/test-uploads/
